@@ -164,6 +164,127 @@ footer {
   margin-top: 25px;
 }
 
+/* SOCIAL MEDIA SECTION */
+
+.social-section {
+  width: 100%;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,215,120,.35);
+}
+
+.social-title {
+  color: #ffdf83;
+  font-size: 21px;
+  margin-bottom: 20px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.social-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #ffe8ac;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.social-item:hover {
+  transform: translateY(-6px);
+  color: white;
+}
+
+.social-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,215,120,.5);
+}
+
+.social-icon svg {
+  width: 29px;
+  height: 29px;
+  fill: currentColor;
+}
+
+.instagram {
+  color: #ff9bba;
+}
+
+.facebook {
+  color: #79aaff;
+}
+
+.x-social {
+  color: white;
+}
+
+/* DEVELOPER SECTION */
+
+.developer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,215,120,.25);
+}
+
+.developer-label {
+  font-size: 12px;
+  color: #d6c7a0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.developer-name {
+  font-size: 23px;
+  color: #ffdf83;
+  margin-top: 9px;
+  text-shadow: 0 0 12px rgba(255,215,0,.4);
+}
+
+.contact-title {
+  margin-top: 20px;
+  color: #ffe8ac;
+  font-size: 16px;
+}
+
+.contact-text {
+  margin-top: 8px;
+  color: #e6d6aa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.email-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 20px;
+  border: 1px solid gold;
+  border-radius: 30px;
+  color: #ffdf83;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+  overflow-wrap: anywhere;
+}
+
+.email-link:hover {
+  background: rgba(255,215,0,.15);
+  box-shadow: 0 0 15px rgba(255,215,0,.3);
+}
+
 @media (max-width: 480px) {
   .container {
     padding: 25px 14px;
@@ -176,6 +297,10 @@ footer {
   #openGiftButton {
     width: 100%;
     max-width: 300px;
+  }
+
+  .social-links {
+    gap: 20px;
   }
 }
 </style>
@@ -216,6 +341,95 @@ footer {
       A special surprise awaits you!
     </p>
 
+    <!-- SOCIAL MEDIA LINKS -->
+
+    <div class="social-section">
+
+      <h3 class="social-title">
+        Connect With Me ❤️
+      </h3>
+
+      <div class="social-links">
+
+        <!-- INSTAGRAM -->
+        <a class="social-item"
+           href="https://www.instagram.com/xx_s4dam_x3?lqvp=c2JwNmlibjRxM3Az"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="social-icon instagram">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+            </svg>
+          </span>
+
+          Instagram
+        </a>
+
+        <!-- FACEBOOK -->
+        <a class="social-item"
+           href="https://www.facebook.com/share/1KyCYEveeE/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="social-icon facebook">
+            <svg viewBox="0 0 24 24">
+              <path d="M13.5 22v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7v3.1h2.8v8h3.7z"/>
+            </svg>
+          </span>
+
+          Facebook
+        </a>
+
+        <!-- X -->
+        <a class="social-item"
+           href="https://x.com/XX_S4DAM_X3"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          <span class="social-icon x-social">
+            <svg viewBox="0 0 24 24">
+              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/>
+            </svg>
+          </span>
+
+          X / Twitter
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- DEVELOPER INFORMATION -->
+
+    <div class="developer">
+
+      <p class="developer-label">
+        Website Developer
+      </p>
+
+      <h3 class="developer-name">
+        Developed by Sadam Hussain
+      </h3>
+
+      <p class="contact-title">
+        Contact the Developer
+      </p>
+
+      <p class="contact-text">
+        Have a question, suggestion or want to work together?
+        Feel free to contact me.
+      </p>
+
+      <a class="email-link"
+         href="mailto:sadamhussain.contact@gmail.com?subject=Christmas%20Gift%20Website%20Enquiry">
+        ✉ Contact Developer
+        <br>
+        sadamhussain.contact@gmail.com
+      </a>
+
+    </div>
+
   </section>
 
   <footer>
@@ -224,7 +438,7 @@ footer {
 
 </main>
 
-<!-- PERSONAL VOICE FILE -->
+<!-- PERSONAL VOICE -->
 <audio id="christmasAudio" preload="auto" playsinline>
   <source src="christmasvoice.mp3" type="audio/mpeg">
 </audio>
@@ -300,12 +514,12 @@ audio.addEventListener("ended", function() {
 });
 
 
-// FIREBASE EVENTS WILL BE CONNECTED BELOW
+// FIREBASE EVENTS
 
 </script>
 
+<!-- FIREBASE CONNECTION -->
 
-<!-- FIREBASE SDK -->
 <script type="module">
 
 import { initializeApp }
@@ -319,8 +533,6 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-
-// YOUR FIREBASE CONFIGURATION
 
 const firebaseConfig = {
 
@@ -341,14 +553,11 @@ const firebaseConfig = {
 };
 
 
-// CONNECT FIREBASE
-
 const app = initializeApp(firebaseConfig);
-
 const db = getFirestore(app);
 
 
-// SAVE DATA
+// SAVE EVENTS TO FIREBASE
 
 window.saveEvent = async function(type) {
 
