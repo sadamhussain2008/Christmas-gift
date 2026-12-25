@@ -4,103 +4,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#041b15">
+
 <title>Christmas Gift 🎄</title>
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
-  margin: 0;
-  min-width: 900px;
+  width: 100%;
   min-height: 100vh;
-  overflow-x: auto;
-  text-align: center;
-  color: white;
+  overflow-x: hidden;
   font-family: Georgia, serif;
-  background: radial-gradient(circle at top, #176044, #041b15);
+  color: white;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #176044 0%, #092c20 45%, #04130e 100%);
 }
 
 #snow {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   overflow: hidden;
-  z-index: 5;
+  pointer-events: none;
+  z-index: 10;
 }
 
 .snow {
   position: absolute;
   top: -30px;
   color: white;
-  animation: fall linear infinite;
+  opacity: .9;
+  animation: snowfall linear infinite;
 }
 
-@keyframes fall {
-  to { transform: translateY(110vh); }
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
 }
 
 .container {
-  padding: 50px 20px;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .tree {
-  font-size: 110px;
-  filter: drop-shadow(0 0 15px gold);
+  font-size: clamp(65px, 10vw, 120px);
+  filter: drop-shadow(0 0 20px gold);
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 8px gold); }
+  to { filter: drop-shadow(0 0 28px #ffcf55); }
 }
 
 h1 {
-  font-size: 65px;
   color: #ffdf83;
+  font-size: clamp(36px, 7vw, 75px);
+  margin: 10px 0;
   text-shadow: 0 0 20px gold;
 }
 
 .subtitle {
-  font-size: 23px;
   color: #ffe8ac;
+  font-size: clamp(15px, 2.5vw, 25px);
+  margin-bottom: 20px;
 }
 
 .card {
-  width: 650px;
-  margin: 35px auto;
-  padding: 35px;
-  border: 2px solid gold;
+  width: 100%;
+  max-width: 680px;
+  padding: clamp(20px, 4vw, 45px);
+  margin: 20px auto;
+  border: 2px solid #e9c75b;
   border-radius: 25px;
-  background: rgba(255,255,255,.08);
-  box-shadow: 0 0 35px rgba(255,215,0,.2);
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 0 40px rgba(255,215,0,.15);
+  backdrop-filter: blur(8px);
 }
 
 .gift {
-  font-size: 110px;
-  cursor: pointer;
-  transition: .4s;
+  font-size: clamp(75px, 12vw, 120px);
+  margin-bottom: 15px;
+  animation: giftMove 2s infinite ease-in-out;
 }
 
-.gift:hover {
-  transform: scale(1.2) rotate(10deg);
+@keyframes giftMove {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.card h2 {
+  color: #ffdf83;
+  font-size: clamp(22px, 3vw, 30px);
+  margin-bottom: 20px;
 }
 
 .message {
-  font-size: 22px;
-  line-height: 1.7;
+  color: #fff1d0;
+  font-size: clamp(16px, 2.3vw, 22px);
+  line-height: 1.8;
 }
 
-button {
-  padding: 16px 35px;
-  margin-top: 20px;
-  border: none;
-  border-radius: 40px;
-  background: linear-gradient(45deg,#ffcf55,#fff0a6);
-  color: #641919;
-  font-size: 18px;
+#openGiftButton {
+  display: inline-block;
+  padding: 17px 35px;
+  margin-top: 25px;
+  border: 2px solid #fff0a6;
+  border-radius: 50px;
+  background: linear-gradient(45deg,#d99a20,#ffe9a0);
+  color: #541b13;
+  font-size: 17px;
   font-weight: bold;
   cursor: pointer;
+  box-shadow: 0 0 20px rgba(255,215,0,.3);
+  transition: .3s;
+}
+
+#openGiftButton:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 30px gold;
+}
+
+#openGiftButton:active {
+  transform: scale(.95);
+}
+
+#status {
+  margin-top: 20px;
+  color: #ffe8ac;
+  font-size: 15px;
+  min-height: 22px;
 }
 
 footer {
-  margin-top: 45px;
   color: #e6d6aa;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 25px 14px;
+  }
+
+  .card {
+    border-radius: 20px;
+  }
+
+  #openGiftButton {
+    width: 100%;
+    max-width: 300px;
+  }
 }
 </style>
 </head>
@@ -109,7 +185,7 @@ footer {
 
 <div id="snow"></div>
 
-<div class="container">
+<main class="container">
 
   <div class="tree">🎄</div>
 
@@ -119,13 +195,11 @@ footer {
     A Special Christmas Gift For You ❤️
   </p>
 
-  <div class="card">
+  <section class="card">
 
-    <div class="gift" onclick="openGift()">🎁</div>
+    <div class="gift">🎁</div>
 
-    <h2 style="color:#ffdf83">
-      A Little Christmas Surprise
-    </h2>
+    <h2>A Little Christmas Surprise</h2>
 
     <p class="message" id="message">
       May your Christmas be filled with happiness,
@@ -134,70 +208,108 @@ footer {
       Have a magical Christmas! ❤️
     </p>
 
-    <button onclick="openGift()">
+    <button id="openGiftButton">
       OPEN YOUR GIFT 🎁
     </button>
 
-    <p id="status">A special surprise awaits you!</p>
+    <p id="status">
+      A special surprise awaits you!
+    </p>
 
-  </div>
+  </section>
 
   <footer>
     Made With ❤️ For Christmas 2026
   </footer>
 
-</div>
+</main>
 
-<!-- YOUR PERSONAL VOICE -->
-<audio id="christmasAudio" autoplay playsinline preload="auto">
+<!-- PERSONAL VOICE FILE -->
+<audio id="christmasAudio" preload="auto" playsinline>
   <source src="christmasvoice.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 
-// CHRISTMAS SNOWFALL
-for (let i = 0; i < 50; i++) {
+// SNOW ANIMATION
+const snowContainer = document.getElementById("snow");
+
+for (let i = 0; i < 55; i++) {
+
   const snow = document.createElement("div");
+
   snow.className = "snow";
-  snow.innerHTML = "❄";
+  snow.textContent = "❄";
+
   snow.style.left = Math.random() * 100 + "vw";
   snow.style.fontSize = (10 + Math.random() * 20) + "px";
-  snow.style.animationDuration = (4 + Math.random() * 6) + "s";
-  snow.style.animationDelay = Math.random() * 5 + "s";
-  document.getElementById("snow").appendChild(snow);
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+  snow.style.animationDelay = Math.random() * 8 + "s";
+
+  snowContainer.appendChild(snow);
 }
 
-// GIFT OPENING
-function openGift() {
+
+// CHRISTMAS GIFT
+const audio = document.getElementById("christmasAudio");
+const button = document.getElementById("openGiftButton");
+
+let giftOpened = false;
+
+button.addEventListener("click", async function() {
+
   document.getElementById("message").innerText =
     "Surprise! 🎄 May your life shine with happiness, love and endless joy. Merry Christmas! ❤️";
 
   document.getElementById("status").innerText =
-    "Your Christmas surprise is open! 🎁";
+    "Opening your Christmas surprise...";
 
-  window.saveEvent?.("gift_open");
-}
+  if (!giftOpened) {
+    giftOpened = true;
+    window.saveEvent?.("gift_open");
+  }
 
-// VOICE AUTOPLAY
-const audio = document.getElementById("christmasAudio");
+  try {
 
-audio.addEventListener("play", () => {
+    audio.pause();
+    audio.currentTime = 0;
+
+    await audio.play();
+
+    document.getElementById("status").innerText =
+      "Your Christmas voice is playing! ❤️🎄";
+
+  } catch (error) {
+
+    document.getElementById("status").innerText =
+      "Please check your Christmas voice MP3 file.";
+
+    console.error("Audio playback error:", error);
+
+  }
+
+});
+
+audio.addEventListener("play", function() {
   window.saveEvent?.("voice_play");
 });
 
-window.addEventListener("load", () => {
-  audio.play().catch(error => {
-    console.log("Chrome autoplay restriction:", error);
-  });
+audio.addEventListener("ended", function() {
+  document.getElementById("status").innerText =
+    "Merry Christmas! ❤️";
 });
+
+
+// FIREBASE EVENTS WILL BE CONNECTED BELOW
 
 </script>
 
-<!-- FIREBASE -->
+
+<!-- FIREBASE SDK -->
 <script type="module">
 
 import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
   getFirestore,
@@ -205,39 +317,69 @@ import {
   addDoc,
   serverTimestamp
 }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+
+// YOUR FIREBASE CONFIGURATION
 
 const firebaseConfig = {
+
   apiKey: "AIzaSyAWYJG69-jimqymWVwzz2H-00uT86LsUvo",
+
   authDomain: "christmas-gift-37b0e.firebaseapp.com",
+
   projectId: "christmas-gift-37b0e",
+
   storageBucket: "christmas-gift-37b0e.firebasestorage.app",
+
   messagingSenderId: "856486016149",
+
   appId: "1:856486016149:web:f420352e80d8ea3971d79c",
+
   measurementId: "G-DQQBMDQZEC"
+
 };
+
+
+// CONNECT FIREBASE
 
 const app = initializeApp(firebaseConfig);
+
 const db = getFirestore(app);
 
-// SAVE FIREBASE EVENTS
+
+// SAVE DATA
+
 window.saveEvent = async function(type) {
+
   try {
+
     await addDoc(collection(db, "events"), {
+
       type: type,
+
       page: "Christmas Gift",
+
       createdAt: serverTimestamp()
+
     });
-    console.log(type + " saved!");
+
+    console.log("Firebase saved:", type);
+
   } catch (error) {
+
     console.error("Firebase error:", error);
+
   }
+
 };
 
-// WEBSITE VISIT
+
+// SAVE WEBSITE VISIT
+
 window.saveEvent("page_view");
 
-console.log("Firebase Connected Successfully!");
+console.log("Christmas Gift Firebase Connected!");
 
 </script>
 
