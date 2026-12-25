@@ -3,7 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
 <meta name="theme-color" content="#041b15">
 
 <title>Christmas Gift 🎄</title>
@@ -15,28 +17,48 @@
   padding: 0;
 }
 
-html {
+html, body {
   width: 100%;
-  min-height: 100%;
-}
-
-body {
-  width: 100%;
-  min-height: 100vh;
-  overflow-x: hidden;
+  height: 100%;
+  overflow: hidden;
   font-family: Georgia, serif;
   color: white;
-  text-align: center;
   background:
     radial-gradient(ellipse at top, #176044 0%, #092c20 45%, #04130e 100%);
 }
+
+/* FULL SCREEN DESKTOP FIT */
+
+#screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#fitStage {
+  width: 1200px;
+  min-height: 100vh;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(var(--fit-scale, 1));
+}
+
+/* SNOW */
 
 #snow {
   position: fixed;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 10;
+  z-index: 100;
 }
 
 .snow {
@@ -56,20 +78,23 @@ body {
   }
 }
 
+/* MAIN CONTAINER */
+
 .container {
   width: 100%;
   max-width: 1200px;
   min-height: 100vh;
   margin: auto;
-  padding: 30px 20px;
+  padding: 25px 35px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
 .tree {
-  font-size: clamp(65px, 10vw, 120px);
+  font-size: 100px;
   filter: drop-shadow(0 0 20px gold);
   animation: glow 3s infinite alternate;
 }
@@ -81,22 +106,22 @@ body {
 
 h1 {
   color: #ffdf83;
-  font-size: clamp(36px, 7vw, 75px);
-  margin: 10px 0;
+  font-size: 75px;
+  margin: 5px 0;
   text-shadow: 0 0 20px gold;
 }
 
 .subtitle {
   color: #ffe8ac;
-  font-size: clamp(15px, 2.5vw, 25px);
-  margin-bottom: 20px;
+  font-size: 25px;
+  margin-bottom: 12px;
 }
 
 .card {
   width: 100%;
-  max-width: 680px;
-  padding: clamp(20px, 4vw, 45px);
-  margin: 20px auto;
+  max-width: 850px;
+  padding: 25px 40px;
+  margin: 12px auto;
   border: 2px solid #e9c75b;
   border-radius: 25px;
   background: rgba(255,255,255,.07);
@@ -105,8 +130,8 @@ h1 {
 }
 
 .gift {
-  font-size: clamp(75px, 12vw, 120px);
-  margin-bottom: 15px;
+  font-size: 85px;
+  margin-bottom: 8px;
   animation: giftMove 2s infinite ease-in-out;
 }
 
@@ -117,20 +142,20 @@ h1 {
 
 .card h2 {
   color: #ffdf83;
-  font-size: clamp(22px, 3vw, 30px);
-  margin-bottom: 20px;
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 
 .message {
   color: #fff1d0;
-  font-size: clamp(16px, 2.3vw, 22px);
-  line-height: 1.8;
+  font-size: 20px;
+  line-height: 1.6;
 }
 
 #openGiftButton {
   display: inline-block;
-  padding: 17px 35px;
-  margin-top: 25px;
+  padding: 15px 35px;
+  margin-top: 18px;
   border: 2px solid #fff0a6;
   border-radius: 50px;
   background: linear-gradient(45deg,#d99a20,#ffe9a0);
@@ -152,7 +177,7 @@ h1 {
 }
 
 #status {
-  margin-top: 20px;
+  margin-top: 12px;
   color: #ffe8ac;
   font-size: 15px;
   min-height: 22px;
@@ -161,29 +186,29 @@ h1 {
 footer {
   color: #e6d6aa;
   font-size: 14px;
-  margin-top: 25px;
+  margin-top: 10px;
 }
 
-/* SOCIAL MEDIA SECTION */
+/* SOCIAL MEDIA */
 
 .social-section {
   width: 100%;
-  margin-top: 30px;
-  padding-top: 25px;
+  margin-top: 18px;
+  padding-top: 15px;
   border-top: 1px solid rgba(255,215,120,.35);
 }
 
 .social-title {
   color: #ffdf83;
   font-size: 21px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .social-links {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 25px;
+  gap: 35px;
   flex-wrap: wrap;
 }
 
@@ -191,7 +216,7 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   text-decoration: none;
   color: #ffe8ac;
   font-size: 13px;
@@ -204,8 +229,8 @@ footer {
 }
 
 .social-icon {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -215,8 +240,8 @@ footer {
 }
 
 .social-icon svg {
-  width: 29px;
-  height: 29px;
+  width: 27px;
+  height: 27px;
   fill: currentColor;
 }
 
@@ -235,8 +260,8 @@ footer {
 /* DEVELOPER SECTION */
 
 .developer {
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 18px;
+  padding-top: 13px;
   border-top: 1px solid rgba(255,215,120,.25);
 }
 
@@ -250,27 +275,27 @@ footer {
 .developer-name {
   font-size: 23px;
   color: #ffdf83;
-  margin-top: 9px;
+  margin-top: 6px;
   text-shadow: 0 0 12px rgba(255,215,0,.4);
 }
 
 .contact-title {
-  margin-top: 20px;
+  margin-top: 12px;
   color: #ffe8ac;
   font-size: 16px;
 }
 
 .contact-text {
-  margin-top: 8px;
+  margin-top: 6px;
   color: #e6d6aa;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
 .email-link {
   display: inline-block;
-  margin-top: 12px;
-  padding: 11px 20px;
+  margin-top: 9px;
+  padding: 9px 20px;
   border: 1px solid gold;
   border-radius: 30px;
   color: #ffdf83;
@@ -284,31 +309,18 @@ footer {
   background: rgba(255,215,0,.15);
   box-shadow: 0 0 15px rgba(255,215,0,.3);
 }
-
-@media (max-width: 480px) {
-  .container {
-    padding: 25px 14px;
-  }
-
-  .card {
-    border-radius: 20px;
-  }
-
-  #openGiftButton {
-    width: 100%;
-    max-width: 300px;
-  }
-
-  .social-links {
-    gap: 20px;
-  }
-}
 </style>
 </head>
 
 <body>
 
 <div id="snow"></div>
+
+<!-- AUTO FIT DESKTOP SCREEN -->
+
+<div id="screen">
+
+<div id="fitStage">
 
 <main class="container">
 
@@ -352,6 +364,7 @@ footer {
       <div class="social-links">
 
         <!-- INSTAGRAM -->
+
         <a class="social-item"
            href="https://www.instagram.com/xx_s4dam_x3?lqvp=c2JwNmlibjRxM3Az"
            target="_blank"
@@ -367,6 +380,7 @@ footer {
         </a>
 
         <!-- FACEBOOK -->
+
         <a class="social-item"
            href="https://www.facebook.com/share/1KyCYEveeE/"
            target="_blank"
@@ -382,6 +396,7 @@ footer {
         </a>
 
         <!-- X -->
+
         <a class="social-item"
            href="https://x.com/XX_S4DAM_X3"
            target="_blank"
@@ -438,14 +453,59 @@ footer {
 
 </main>
 
+</div>
+</div>
+
 <!-- PERSONAL VOICE -->
+
 <audio id="christmasAudio" preload="auto" playsinline>
   <source src="christmasvoice.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 
+// AUTO DESKTOP FIT TO SCREEN
+
+const stage = document.getElementById("fitStage");
+
+function fitDesktopScreen() {
+
+  const screenWidth = window.innerWidth;
+  const screenHeight = window.innerHeight;
+
+  // Measure original desktop content
+  stage.style.setProperty("--fit-scale", "1");
+  stage.style.transform = "none";
+
+  const contentWidth = stage.scrollWidth;
+  const contentHeight = stage.scrollHeight;
+
+  // Calculate scale to fit entire website
+  const scaleX = screenWidth / contentWidth;
+  const scaleY = screenHeight / contentHeight;
+
+  const scale = Math.min(scaleX, scaleY);
+
+  stage.style.setProperty("--fit-scale", scale);
+
+  stage.style.transform =
+    `translate(-50%, -50%) scale(${scale})`;
+}
+
+window.addEventListener("load", () => {
+  fitDesktopScreen();
+  setTimeout(fitDesktopScreen, 300);
+  setTimeout(fitDesktopScreen, 1000);
+});
+
+window.addEventListener("resize", fitDesktopScreen);
+window.addEventListener("orientationchange", () => {
+  setTimeout(fitDesktopScreen, 300);
+});
+
+
 // SNOW ANIMATION
+
 const snowContainer = document.getElementById("snow");
 
 for (let i = 0; i < 55; i++) {
@@ -465,6 +525,7 @@ for (let i = 0; i < 55; i++) {
 
 
 // CHRISTMAS GIFT
+
 const audio = document.getElementById("christmasAudio");
 const button = document.getElementById("openGiftButton");
 
@@ -536,7 +597,7 @@ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig = {
 
-  apiKey: "AIzaSyAWYJG69-jimqymWVwzz2H-00uT86LsUvo",
+  apiKey: "AIzaSyAWYJG69-jimqymWVwzzH2-00uT86LsUvo",
 
   authDomain: "christmas-gift-37b0e.firebaseapp.com",
 
