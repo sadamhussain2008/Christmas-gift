@@ -3,11 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-
 <meta name="theme-color" content="#041b15">
-
 <title>Christmas Gift 🎄</title>
 
 <style>
@@ -26,8 +23,6 @@ html, body {
   background:
     radial-gradient(ellipse at top, #176044 0%, #092c20 45%, #04130e 100%);
 }
-
-/* FULL SCREEN DESKTOP FIT */
 
 #screen {
   position: fixed;
@@ -70,12 +65,8 @@ html, body {
 }
 
 @keyframes snowfall {
-  0% {
-    transform: translateY(-10vh) rotate(0deg);
-  }
-  100% {
-    transform: translateY(110vh) rotate(360deg);
-  }
+  0% { transform: translateY(-10vh) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(360deg); }
 }
 
 /* MAIN CONTAINER */
@@ -245,17 +236,9 @@ footer {
   fill: currentColor;
 }
 
-.instagram {
-  color: #ff9bba;
-}
-
-.facebook {
-  color: #79aaff;
-}
-
-.x-social {
-  color: white;
-}
+.instagram { color: #ff9bba; }
+.facebook { color: #79aaff; }
+.x-social { color: white; }
 
 /* DEVELOPER SECTION */
 
@@ -309,6 +292,65 @@ footer {
   background: rgba(255,215,0,.15);
   box-shadow: 0 0 15px rgba(255,215,0,.3);
 }
+
+/* VISITOR STATISTICS - NEW */
+
+.stats-section {
+  width: 100%;
+  max-width: 850px;
+  margin: 18px auto 5px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255,215,120,.5);
+  border-radius: 20px;
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 0 25px rgba(255,215,0,.12);
+}
+
+.stats-title {
+  color: #ffdf83;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  min-width: 180px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,215,120,.35);
+  border-radius: 15px;
+  background: rgba(0,0,0,.15);
+}
+
+.stat-icon {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.stat-number {
+  color: #ffdf83;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.stat-label {
+  color: #ffe8ac;
+  font-size: 14px;
+}
+
+.stats-loading {
+  color: #ffe8ac;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
 </style>
 </head>
 
@@ -316,10 +358,7 @@ footer {
 
 <div id="snow"></div>
 
-<!-- AUTO FIT DESKTOP SCREEN -->
-
 <div id="screen">
-
 <div id="fitStage">
 
 <main class="container">
@@ -363,8 +402,6 @@ footer {
 
       <div class="social-links">
 
-        <!-- INSTAGRAM -->
-
         <a class="social-item"
            href="https://www.instagram.com/xx_s4dam_x3?lqvp=c2JwNmlibjRxM3Az"
            target="_blank"
@@ -375,11 +412,8 @@ footer {
               <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
             </svg>
           </span>
-
           Instagram
         </a>
-
-        <!-- FACEBOOK -->
 
         <a class="social-item"
            href="https://www.facebook.com/share/1KyCYEveeE/"
@@ -391,11 +425,8 @@ footer {
               <path d="M13.5 22v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.9H7v3.1h2.8v8h3.7z"/>
             </svg>
           </span>
-
           Facebook
         </a>
-
-        <!-- X -->
 
         <a class="social-item"
            href="https://x.com/XX_S4DAM_X3"
@@ -407,12 +438,10 @@ footer {
               <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.4 6.9L18.9 2zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20z"/>
             </svg>
           </span>
-
           X / Twitter
         </a>
 
       </div>
-
     </div>
 
     <!-- DEVELOPER INFORMATION -->
@@ -451,8 +480,49 @@ footer {
     Made With ❤️ For Christmas 2026
   </footer>
 
-</main>
+  <!-- VISITOR STATISTICS -->
 
+  <section class="stats-section">
+
+    <h3 class="stats-title">
+      🎄 Christmas Website Statistics 🎄
+    </h3>
+
+    <div class="stats-container">
+
+      <div class="stat-box">
+        <div class="stat-icon">👥</div>
+
+        <div class="stat-number" id="visitorCount">
+          0
+        </div>
+
+        <div class="stat-label">
+          Total Visitors
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">🎁</div>
+
+        <div class="stat-number" id="giftCount">
+          0
+        </div>
+
+        <div class="stat-label">
+          Gifts Opened
+        </div>
+      </div>
+
+    </div>
+
+    <p class="stats-loading" id="statsStatus">
+      Loading statistics...
+    </p>
+
+  </section>
+
+</main>
 </div>
 </div>
 
@@ -473,14 +543,12 @@ function fitDesktopScreen() {
   const screenWidth = window.innerWidth;
   const screenHeight = window.innerHeight;
 
-  // Measure original desktop content
   stage.style.setProperty("--fit-scale", "1");
   stage.style.transform = "none";
 
   const contentWidth = stage.scrollWidth;
   const contentHeight = stage.scrollHeight;
 
-  // Calculate scale to fit entire website
   const scaleX = screenWidth / contentWidth;
   const scaleY = screenHeight / contentHeight;
 
@@ -499,6 +567,7 @@ window.addEventListener("load", () => {
 });
 
 window.addEventListener("resize", fitDesktopScreen);
+
 window.addEventListener("orientationchange", () => {
   setTimeout(fitDesktopScreen, 300);
 });
@@ -574,10 +643,8 @@ audio.addEventListener("ended", function() {
     "Merry Christmas! ❤️";
 });
 
-
-// FIREBASE EVENTS
-
 </script>
+
 
 <!-- FIREBASE CONNECTION -->
 
@@ -590,7 +657,10 @@ import {
   getFirestore,
   collection,
   addDoc,
-  serverTimestamp
+  serverTimestamp,
+  getCountFromServer,
+  query,
+  where
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
@@ -618,6 +688,63 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 
+// VISITOR AND GIFT COUNTERS
+
+async function updateStatistics() {
+
+  try {
+
+    const eventsRef = collection(db, "events");
+
+    // COUNT TOTAL VISITORS
+
+    const visitorQuery = query(
+      eventsRef,
+      where("type", "==", "page_view")
+    );
+
+    const visitorSnapshot =
+      await getCountFromServer(visitorQuery);
+
+    const totalVisitors =
+      visitorSnapshot.data().count;
+
+    document.getElementById("visitorCount").innerText =
+      totalVisitors.toLocaleString("en-US");
+
+
+    // COUNT TOTAL GIFTS OPENED
+
+    const giftQuery = query(
+      eventsRef,
+      where("type", "==", "gift_open")
+    );
+
+    const giftSnapshot =
+      await getCountFromServer(giftQuery);
+
+    const totalGifts =
+      giftSnapshot.data().count;
+
+    document.getElementById("giftCount").innerText =
+      totalGifts.toLocaleString("en-US");
+
+
+    document.getElementById("statsStatus").innerText =
+      "Statistics updated successfully ❤️";
+
+  } catch (error) {
+
+    console.error("Statistics error:", error);
+
+    document.getElementById("statsStatus").innerText =
+      "Statistics temporarily unavailable.";
+
+  }
+
+}
+
+
 // SAVE EVENTS TO FIREBASE
 
 window.saveEvent = async function(type) {
@@ -636,6 +763,12 @@ window.saveEvent = async function(type) {
 
     console.log("Firebase saved:", type);
 
+    // UPDATE COUNTERS AFTER SAVING
+
+    if (type === "page_view" || type === "gift_open") {
+      await updateStatistics();
+    }
+
   } catch (error) {
 
     console.error("Firebase error:", error);
@@ -648,6 +781,11 @@ window.saveEvent = async function(type) {
 // SAVE WEBSITE VISIT
 
 window.saveEvent("page_view");
+
+
+// INITIAL STATISTICS LOAD
+
+updateStatistics();
 
 console.log("Christmas Gift Firebase Connected!");
 
